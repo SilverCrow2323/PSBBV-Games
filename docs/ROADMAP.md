@@ -46,3 +46,8 @@ Catalogue host tests prove data-model behavior only. They do not prove that inst
 - Verified [Games host tests #46124367275](https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46124367275) and [node validation #46124367230](https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46124367230) on `c3e0b18`.
 - Installed-title discovery overflow acceptance and node manifest checks passed.
 - Remaining gate: verify the Core discovery contract and filesystem behavior on a Vita; host tests do not establish device discovery correctness.
+
+## Release readiness verification — 2026-11-28
+
+- Workflow evidence: https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46179973403.
+- The node identity contract plus portable Games library build and host tests passed on `7638ad1`. Installed-title discovery and emulator launch still require integration with Core and Vita hardware.
