@@ -40,3 +40,9 @@
 ## Quality rule
 
 Catalogue host tests prove data-model behavior only. They do not prove that installed titles are discovered or launch correctly. No launch capability is marked ready before physical Vita validation.
+
+## Evening integration evidence — 2026-11-28
+
+- Verified [Games host tests #46124367275](https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46124367275) and [node validation #46124367230](https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46124367230) on `c3e0b18`.
+- Installed-title discovery overflow acceptance and node manifest checks passed.
+- Remaining gate: verify the Core discovery contract and filesystem behavior on a Vita; host tests do not establish device discovery correctness.
