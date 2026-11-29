@@ -46,6 +46,24 @@ def main() -> int:
     malformed_capability["capabilities"] = ["Invalid.Capability"]
     invalid_cases.append(("malformed capability identifier", malformed_capability))
 
+    duplicate_capabilities = copy.deepcopy(manifest)
+    duplicate_capabilities["capabilities"] = [
+        manifest["capabilities"][0], manifest["capabilities"][0]
+    ]
+    invalid_cases.append(("duplicate capability identifiers", duplicate_capabilities))
+
+    duplicate_permissions = copy.deepcopy(manifest)
+    duplicate_permissions["permissions"] = [
+        manifest["permissions"][0], manifest["permissions"][0]
+    ]
+    invalid_cases.append(("duplicate permission identifiers", duplicate_permissions))
+
+    duplicate_platforms = copy.deepcopy(manifest)
+    duplicate_platforms["platforms"] = [
+        manifest["platforms"][0], manifest["platforms"][0]
+    ]
+    invalid_cases.append(("duplicate platform identifiers", duplicate_platforms))
+
     for label, fixture in invalid_cases:
         if not list(validator.iter_errors(fixture)):
             print(f"INVALID TEST: {label} was not rejected by the schema.")
