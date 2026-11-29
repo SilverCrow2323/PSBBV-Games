@@ -23,7 +23,9 @@ class NodeIdentityTests(unittest.TestCase):
     def test_manifest_and_core_api_versions_are_explicit(self):
         self.assertEqual(self.manifest["manifestVersion"], 1)
         self.assertEqual(self.manifest["apiVersion"], "1.0")
-        self.assertRegex(self.manifest["version"], r"^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$")
+        version_core = self.manifest["version"].split("-", 1)[0].split(".")
+        self.assertEqual(len(version_core), 3)
+        self.assertTrue(all(part.isdigit() for part in version_core))
 
     def test_vita_runtime_remains_builtin(self):
         self.assertEqual(self.manifest["runtime"]["kind"], "builtin")
