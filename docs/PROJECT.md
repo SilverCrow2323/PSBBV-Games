@@ -25,3 +25,8 @@ Validate untrusted metadata and paths, bound reads and allocations, keep network
 
 ## Verified baseline
 The node manifest is present and currently declares availability=planned. Host-side implementation and CI coverage are listed in README/docs; a successful host test or cross-build is not physical Vita certification. The staged roadmap is maintained in docs/ROADMAP.md.
+
+
+## Core contract synchronization — 2026-11-29
+
+This node uses `manifestVersion: 1` for the manifest shape and `apiVersion: 1.0` for its Core interface; `version` remains the Games node's own semantic version. The authoritative lifecycle and compatibility rules are tracked in [PSBBV Core contract PR #8](https://github.com/SilverCrow2323/PSBBV/pull/8). The local schema is a byte-identical pinned copy for offline CI validation (blob SHA-1 `624f8a3e5d5363be480489a955157b7b11900fda`).
