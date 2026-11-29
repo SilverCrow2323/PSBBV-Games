@@ -51,3 +51,9 @@ Catalogue host tests prove data-model behavior only. They do not prove that inst
 
 - Workflow evidence: https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46179973403.
 - The node identity contract plus portable Games library build and host tests passed on `7638ad1`. Installed-title discovery and emulator launch still require integration with Core and Vita hardware.
+
+
+## Core contract v1 synchronization — 2026-11-29
+
+- Linked the Games node to PSBBV Core's versioned manifest/lifecycle contract.
+- Added identity regression coverage for manifest schema version, Core API version and node semantic version. The pinned schema remains byte-identical to the Core contract copy; the node's runtime implementation and physical Vita qualification are still pending.
