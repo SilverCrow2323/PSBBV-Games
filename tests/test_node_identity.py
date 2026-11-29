@@ -20,6 +20,11 @@ class NodeIdentityTests(unittest.TestCase):
         self.assertEqual(self.manifest["name"], EXPECTED_NAME)
         self.assertEqual(self.manifest["category"], EXPECTED_CATEGORY)
 
+    def test_manifest_and_core_api_versions_are_explicit(self):
+        self.assertEqual(self.manifest["manifestVersion"], 1)
+        self.assertEqual(self.manifest["apiVersion"], "1.0")
+        self.assertRegex(self.manifest["version"], r"^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$")
+
     def test_vita_runtime_remains_builtin(self):
         self.assertEqual(self.manifest["runtime"]["kind"], "builtin")
 
