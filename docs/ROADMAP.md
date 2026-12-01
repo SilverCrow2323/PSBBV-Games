@@ -64,3 +64,10 @@ Catalogue host tests prove data-model behavior only. They do not prove that inst
 - [x] Add a host test for node identity, Vita built-in target, unique capabilities, domain-scoped capability names and reviewed permission scope.
 - [x] Run the boundary test in the node's manifest validation workflow.
 - [ ] Implement and qualify the built-in Core adapter; keep availability planned until VitaSDK and physical Vita evidence exists.
+
+
+## 2026-12-01 — federated schema snapshot lock
+
+- [x] Pin the local manifest schema to the shared Core Git blob 847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f.
+- [x] Add a host regression that fails if this repository's schema copy drifts from the coordinated snapshot.
+- [ ] Update Core and all six nodes together for any future schema revision; keep manifest, API and implementation versions distinct.
