@@ -57,3 +57,10 @@ Catalogue host tests prove data-model behavior only. They do not prove that inst
 
 - Linked the Games node to PSBBV Core's versioned manifest/lifecycle contract.
 - Added identity regression coverage for manifest schema version, Core API version and node semantic version. The pinned schema remains byte-identical to the Core contract copy; the node's runtime implementation and physical Vita qualification are still pending.
+
+## 2026-12-01 — node capability and permission boundary
+
+- [x] Document the exact Core/node ownership boundary and the current least-privilege permission allowlist.
+- [x] Add a host test for node identity, Vita built-in target, unique capabilities, domain-scoped capability names and reviewed permission scope.
+- [x] Run the boundary test in the node's manifest validation workflow.
+- [ ] Implement and qualify the built-in Core adapter; keep availability planned until VitaSDK and physical Vita evidence exists.
