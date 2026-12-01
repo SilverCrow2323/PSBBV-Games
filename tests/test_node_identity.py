@@ -46,7 +46,7 @@ class NodeIdentityTests(unittest.TestCase):
     def test_schema_snapshot_matches_federated_core(self):
         path = ROOT / "schemas" / "psbbv-node-manifest.schema.json"
         payload = path.read_bytes()
-        header = f"blob {len(payload)}\\0".encode("ascii")
+        header = f"blob {len(payload)}\0".encode("ascii")
         self.assertEqual(hashlib.sha1(header + payload).hexdigest(), "847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f")
 
 if __name__ == "__main__":
