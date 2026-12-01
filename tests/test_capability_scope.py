@@ -1,34 +1,39 @@
 import json
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "psbbv-node.json"
 DOMAIN = "games"
 NODE_ID = "factory.spdw.psbbv.games"
 CROSS_DOMAIN_CAPABILITIES = []
 ALLOWED_PERMISSIONS = ["storage.private","storage.shared.read"]
 
 
-def test_node_identity_and_vita_builtin_target():
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert manifest["id"] == NODE_ID
-    assert manifest["category"] == DOMAIN
-    assert manifest["platforms"] == ["psvita"]
-    assert manifest["runtime"]["kind"] == "builtin"
+class NodeCapabilityScopeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = json.loads((ROOT / "psbbv-node.json").read_text(encoding="utf-8"))
+
+    def test_identity_and_builtin_vita_target(self):
+        self.assertEqual(self.manifest["id"], NODE_ID)
+        self.assertEqual(self.manifest["category"], DOMAIN)
+        self.assertEqual(self.manifest["platforms"], ["psvita"])
+        self.assertEqual(self.manifest["runtime"]["kind"], "builtin")
+
+    def test_capabilities_stay_inside_owned_domain(self):
+        capabilities = self.manifest["capabilities"]
+        self.assertEqual(len(capabilities), len(set(capabilities)))
+        for capability in capabilities:
+            self.assertTrue(
+                capability.startswith(DOMAIN + ".") or capability in CROSS_DOMAIN_CAPABILITIES,
+                msg=f"capability escapes the {DOMAIN} node: {capability}",
+            )
+
+    def test_permissions_remain_within_reviewed_allowlist(self):
+        permissions = self.manifest["permissions"]
+        self.assertEqual(len(permissions), len(set(permissions)))
+        self.assertLessEqual(set(permissions), set(ALLOWED_PERMISSIONS))
 
 
-def test_capabilities_stay_inside_owned_domain():
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    capabilities = manifest["capabilities"]
-    assert len(capabilities) == len(set(capabilities))
-    assert all(
-        capability.startswith(DOMAIN + ".") or capability in CROSS_DOMAIN_CAPABILITIES
-        for capability in capabilities
-    )
-
-
-def test_permissions_remain_within_the_reviewed_allowlist():
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    permissions = manifest["permissions"]
-    assert len(permissions) == len(set(permissions))
-    assert set(permissions) <= set(ALLOWED_PERMISSIONS)
+if __name__ == "__main__":
+    unittest.main()
