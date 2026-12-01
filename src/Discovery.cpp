@@ -61,14 +61,16 @@ DiscoveryReport discoverInstalledTitles(Catalogue& catalogue,
             continue;
         }
 
-        if (!wasSeen(seen, seenCount, name)) {
-            if (seenCount == MaxGames) {
-                report.error = DiscoveryError::TooManyTitles;
-                break;
-            }
-            std::memcpy(seen[seenCount], name, TitleIdCapacity);
-            ++seenCount;
+        if (wasSeen(seen, seenCount, name)) {
+            ++report.skippedEntries;
+            continue;
         }
+        if (seenCount == MaxGames) {
+            report.error = DiscoveryError::TooManyTitles;
+            break;
+        }
+        std::memcpy(seen[seenCount], name, TitleIdCapacity);
+        ++seenCount;
 
         std::size_t bytesRead = 0;
         bool isRegularFile = false;
