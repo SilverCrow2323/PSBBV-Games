@@ -39,3 +39,11 @@
 ## Quality rule
 
 Catalogue host tests prove data-model behavior only. They do not prove that installed titles are discovered or launch correctly. No launch capability is marked ready before physical Vita validation.
+
+
+## 2026-12-01 — duplicate discovery entry handling
+
+- [x] Skip repeated title-directory IDs before reading PARAM.SFO a second time.
+- [x] Count duplicate entries as skipped while preserving the first occurrence and transactional scan behavior.
+- [x] Add a host regression with a duplicate installed-title directory entry.
+- [ ] Implement the VitaSDK filesystem adapter and verify discovery against real ux0:/app contents on hardware.
