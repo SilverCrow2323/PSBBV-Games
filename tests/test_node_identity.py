@@ -49,5 +49,18 @@ class NodeIdentityTests(unittest.TestCase):
         header = f"blob {len(payload)}\0".encode("ascii")
         self.assertEqual(hashlib.sha1(header + payload).hexdigest(), "847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f")
 
+    def test_release_metadata_and_capability_sets_are_bounded(self):
+        self.assertRegex(
+            self.manifest["version"],
+            r"^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+        )
+        for field in ("capabilities", "permissions"):
+            with self.subTest(field=field):
+                values = self.manifest[field]
+                self.assertIsInstance(values, list)
+                self.assertEqual(len(values), len(set(values)))
+                self.assertLessEqual(len(values), 64)
+
+
 if __name__ == "__main__":
     unittest.main()
