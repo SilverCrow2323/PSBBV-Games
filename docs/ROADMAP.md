@@ -40,3 +40,42 @@
 ## Quality rule
 
 Catalogue host tests prove data-model behavior only. They do not prove that installed titles are discovered or launch correctly. No launch capability is marked ready before physical Vita validation.
+
+## Evening integration evidence — 2026-11-28
+
+- Verified [Games host tests #46124367275](https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46124367275) and [node validation #46124367230](https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46124367230) on `c3e0b18`.
+- Installed-title discovery overflow acceptance and node manifest checks passed.
+- Remaining gate: verify the Core discovery contract and filesystem behavior on a Vita; host tests do not establish device discovery correctness.
+
+## Release readiness verification — 2026-11-28
+
+- Workflow evidence: https://github.com/SilverCrow2323/PSBBV-Games/actions/runs/46179973403.
+- The node identity contract plus portable Games library build and host tests passed on `7638ad1`. Installed-title discovery and emulator launch still require integration with Core and Vita hardware.
+
+
+## Core contract v1 synchronization — 2026-11-29
+
+- Linked the Games node to PSBBV Core's versioned manifest/lifecycle contract.
+- Added identity regression coverage for manifest schema version, Core API version and node semantic version. The pinned schema remains byte-identical to the Core contract copy; the node's runtime implementation and physical Vita qualification are still pending.
+
+## 2026-12-01 — node capability and permission boundary
+
+- [x] Document the exact Core/node ownership boundary and the current least-privilege permission allowlist.
+- [x] Add a host test for node identity, Vita built-in target, unique capabilities, domain-scoped capability names and reviewed permission scope.
+- [x] Run the boundary test in the node's manifest validation workflow.
+- [ ] Implement and qualify the built-in Core adapter; keep availability planned until VitaSDK and physical Vita evidence exists.
+
+
+## 2026-12-01 — federated schema snapshot lock
+
+- [x] Pin the local manifest schema to the shared Core Git blob 847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f.
+- [x] Add a host regression that fails if this repository's schema copy drifts from the coordinated snapshot.
+- [ ] Update Core and all six nodes together for any future schema revision; keep manifest, API and implementation versions distinct.
+
+
+## 2026-12-02 — coordinated PSBBV schema snapshot
+
+- [x] Record the coordinated v1 schema snapshot shared by Core and all six capability nodes (Git blob SHA-1: `847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f`).
+- [x] Add a standard-library regression test that computes the Git blob identity from the checked-in bytes and fails on local schema drift.
+- [ ] When the schema changes, update Core and all six node copies and their expected snapshot digest in one reviewed integration cycle.
+- [ ] Complete runtime registration and physical Vita validation separately; schema parity does not prove node implementation readiness.

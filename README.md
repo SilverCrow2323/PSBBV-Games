@@ -38,3 +38,8 @@ Host parser and catalogue tests, malformed-metadata fixtures, path-safety tests,
 ## Status
 
 The portable catalogue, bounded PARAM.SFO parser and transactional discovery coordinator are implemented with host fixtures. A user-mode VitaSDK provider for the fixed ux0:/app root is now included and has a dedicated cross-compile gate; physical Vita scanning, artwork, title launch and return-to-shell lifecycle remain unverified. Discovery validates title IDs, bounds reads, preserves favourites and play history, prunes stale records only after a complete scan and leaves the catalogue untouched after enumeration failure. English UI/docs and SPDW Factory identity are required.
+
+
+## Manifest validation gate
+
+Run `python tests/validate_manifest.py` before changing the node manifest or its pinned Core schema. The negative fixtures cover malformed identifiers, array bounds and duplicate capability, permission and platform identifiers. Keep the local schema synchronized with the versioned PSBBV Core contract; a passing node check does not prove Vita integration or hardware behavior.
