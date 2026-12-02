@@ -52,7 +52,7 @@ class NodeIdentityTests(unittest.TestCase):
     def test_release_metadata_and_capability_sets_are_bounded(self):
         self.assertRegex(
             self.manifest["version"],
-            r"^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+            r"^[0-9]+[.][0-9]+[.][0-9]+(?:-[0-9A-Za-z.-]+)?(?:[+][0-9A-Za-z.-]+)?$",
         )
         for field in ("capabilities", "permissions"):
             with self.subTest(field=field):
