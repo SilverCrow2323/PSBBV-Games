@@ -71,3 +71,11 @@ Catalogue host tests prove data-model behavior only. They do not prove that inst
 - [x] Pin the local manifest schema to the shared Core Git blob 847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f.
 - [x] Add a host regression that fails if this repository's schema copy drifts from the coordinated snapshot.
 - [ ] Update Core and all six nodes together for any future schema revision; keep manifest, API and implementation versions distinct.
+
+
+## 2026-12-02 — coordinated PSBBV schema snapshot
+
+- [x] Record the coordinated v1 schema snapshot shared by Core and all six capability nodes (Git blob SHA-1: `847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f`).
+- [x] Add a standard-library regression test that computes the Git blob identity from the checked-in bytes and fails on local schema drift.
+- [ ] When the schema changes, update Core and all six node copies and their expected snapshot digest in one reviewed integration cycle.
+- [ ] Complete runtime registration and physical Vita validation separately; schema parity does not prove node implementation readiness.
